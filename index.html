@@ -1,13 +1,27 @@
-<!DOCTYPE html>
+html_content = '''<!DOCTYPE html>
 <html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nitesh Kumar Madabathula — Senior Technical Support Engineer, Technical BA &amp; ServiceNow Specialist</title>
-  <meta name="description" content="8+ years in enterprise CRM, subscription billing, Oracle SQL/PL-SQL, ServiceNow ITSM, and AI-assisted workflow automation." />
+  <meta name="description" content="8+ years supporting enterprise CRM &amp; subscription billing platforms, Oracle SQL/PL-SQL production triage, end-to-end UAT, ServiceNow ITSM, and AI-assisted workflow automation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -15,447 +29,568 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
           },
-          colors: {
-            accent: '#38BDF8',
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(10px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            }
           },
-        },
-      },
+          animation: {
+            'fade-up': 'fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both'
+          }
+        }
+      }
     };
   </script>
-  <script>
-    (function () {
-      const saved = localStorage.getItem('theme');
-      if (saved === 'light') {
-        document.documentElement.classList.remove('dark');
-      } else {
-        document.documentElement.classList.add('dark');
-      }
-    })();
-  </script>
   <style>
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .fade-up {
-      opacity: 0;
-      animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .delay-1 { animation-delay: 60ms; }
-    .delay-2 { animation-delay: 120ms; }
-    .delay-3 { animation-delay: 180ms; }
-    .delay-4 { animation-delay: 240ms; }
-    .delay-5 { animation-delay: 300ms; }
-
-    .hover-lift {
-      transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease;
-    }
-    .hover-lift:hover {
-      transform: translateY(-2px);
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      .fade-up {
-        opacity: 1;
-        animation: none;
-        transform: none;
-      }
-      .hover-lift,
-      .hover-lift:hover {
-        transition: none;
-        transform: none;
-      }
-      .animate-ping,
-      .animate-pulse {
-        animation: none !important;
+      html {
+        scroll-behavior: auto !important;
       }
     }
   </style>
 </head>
-<body class="bg-[#FAFAFA] text-[#111111] dark:bg-[#09090B] dark:text-[#FAFAFA] transition-colors duration-200 selection:bg-[#38BDF8]/20 selection:text-[#38BDF8]">
+<body class="min-h-screen bg-[#FAFAFA] text-[#111111] dark:bg-[#09090B] dark:text-[#FAFAFA] font-sans text-base leading-relaxed antialiased selection:bg-[#38BDF8]/25 selection:text-[#111111] dark:selection:text-[#FAFAFA] transition-colors duration-150">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:inline-flex focus:items-center focus:min-h-[44px] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#38BDF8] focus:text-[#09090B] focus:font-semibold focus:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAFA] dark:focus-visible:ring-offset-[#09090B]">
+    Skip to main content
+  </a>
 
-  <!-- Subtle Radial Glow behind Hero -->
-  <div aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 -z-10 flex justify-center overflow-hidden">
-    <div class="h-[340px] w-[720px] rounded-full bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.12),transparent_70%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.10),transparent_70%)] blur-2xl"></div>
-  </div>
-
-  <!-- Sticky Frosted-Glass Header -->
-  <header class="sticky top-0 z-40 border-b border-[#E5E5E5] dark:border-[#27272A] bg-[#FAFAFA]/80 dark:bg-[#09090B]/80 backdrop-blur-md">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#" class="flex items-center gap-2.5 group min-w-0">
-        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E5E5E5] dark:border-[#27272A] bg-white dark:bg-[#121215] font-mono text-xs font-semibold tracking-tight group-hover:border-[#38BDF8] transition-colors">
+  <header class="sticky top-0 z-40 w-full border-b border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA]/80 dark:bg-[#09090B]/80 backdrop-blur-md">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="#top" class="inline-flex items-center gap-2.5 min-h-[36px] rounded-lg px-1 -ml-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAFA] dark:focus-visible:ring-offset-[#09090B]">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] font-mono text-xs font-semibold tracking-tight text-[#0369A1] dark:text-[#38BDF8]">
           NM
         </span>
-        <span class="text-sm font-semibold tracking-tight truncate">
+        <span class="font-semibold tracking-tight text-sm sm:text-base text-[#111111] dark:text-[#FAFAFA]">
           Nitesh Kumar Madabathula
         </span>
       </a>
 
-      <nav class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm text-[#666666] dark:text-[#A1A1AA]">
-        <a href="#skills" class="hover:text-[#38BDF8] transition-colors">Skills</a>
-        <a href="#work" class="hover:text-[#38BDF8] transition-colors">Work</a>
-        <a href="#contact" class="hover:text-[#38BDF8] transition-colors">Contact</a>
+      <div class="flex items-center gap-1 sm:gap-2">
+        <nav aria-label="Primary" class="flex items-center gap-1 sm:gap-2">
+          <a href="#skills" class="inline-flex items-center justify-center min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-lg text-sm font-medium text-[#52525B] dark:text-[#A1A1AA] hover:text-[#111111] dark:hover:text-[#FAFAFA] hover:bg-[#E4E4E7]/50 dark:hover:bg-[#121215] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAFA] dark:focus-visible:ring-offset-[#09090B]">
+            Skills
+          </a>
+          <a href="#work" class="inline-flex items-center justify-center min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-lg text-sm font-medium text-[#52525B] dark:text-[#A1A1AA] hover:text-[#111111] dark:hover:text-[#FAFAFA] hover:bg-[#E4E4E7]/50 dark:hover:bg-[#121215] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAFA] dark:focus-visible:ring-offset-[#09090B]">
+            Work
+          </a>
+          <a href="#contact" class="inline-flex items-center justify-center min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-lg text-sm font-medium text-[#52525B] dark:text-[#A1A1AA] hover:text-[#111111] dark:hover:text-[#FAFAFA] hover:bg-[#E4E4E7]/50 dark:hover:bg-[#121215] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAFA] dark:focus-visible:ring-offset-[#09090B]">
+            Contact
+          </a>
+        </nav>
+
         <button
           id="theme-toggle"
           type="button"
-          aria-label="Toggle Light/Dark theme"
-          class="inline-flex items-center justify-center h-8 px-2.5 rounded-lg border border-[#E5E5E5] dark:border-[#27272A] bg-white dark:bg-[#121215] text-xs font-mono text-[#111111] dark:text-[#FAFAFA] hover:border-[#38BDF8] hover:text-[#38BDF8] transition-colors"
+          aria-label="Switch to light theme"
+          aria-pressed="false"
+          class="inline-flex items-center justify-center w-9 h-9 min-w-[36px] min-h-[36px] rounded-lg border border-[#E4E4E7] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] text-[#111111] dark:text-[#FAFAFA] hover:border-[#38BDF8] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAFA] dark:focus-visible:ring-offset-[#09090B]"
         >
-          <span id="theme-label">Light</span>
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
         </button>
-      </nav>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 sm:px-6">
+  <main id="main-content" class="relative overflow-x-clip">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 -top-24 h-[440px] flex justify-center overflow-hidden">
+      <div class="w-[780px] h-[380px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.14)_0%,rgba(56,189,248,0.04)_45%,transparent_72%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.12)_0%,rgba(56,189,248,0.03)_45%,transparent_72%)] blur-2xl"></div>
+    </div>
 
-    <!-- Hero -->
-    <section class="pt-14 sm:pt-20 pb-12">
-      <div class="fade-up delay-1 inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-[#E5E5E5] dark:border-[#27272A] bg-white dark:bg-[#121215] font-mono text-xs text-[#666666] dark:text-[#A1A1AA] mb-6">
-        <span class="relative flex h-2 w-2">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#38BDF8] opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-[#38BDF8]"></span>
-        </span>
-        <span>Available &middot; 30d Notice &middot; Hyderabad / Remote</span>
+    <section id="top" class="relative mx-auto max-w-5xl px-4 sm:px-6 pt-12 sm:pt-16 pb-10 scroll-mt-20">
+      <div class="motion-safe:animate-fade-up" style="animation-delay: 0ms;">
+        <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-[#E4E4E7] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
+          <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+            <span class="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-[#38BDF8] opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#38BDF8]"></span>
+          </span>
+          <span>Open to Support · BA · ServiceNow | 30d Notice | Hyderabad / Remote</span>
+        </div>
       </div>
 
-      <h1 class="fade-up delay-2 text-3xl sm:text-4xl md:text-[42px] font-bold tracking-tight leading-[1.15] mb-5">
-        Senior Technical Support Engineer, Technical BA &amp; ServiceNow Specialist
+      <h1 class="mt-6 text-3xl sm:text-5xl font-bold tracking-tight text-[#111111] dark:text-[#FAFAFA] motion-safe:animate-fade-up" style="animation-delay: 60ms;">
+        Nitesh Kumar Madabathula
       </h1>
 
-      <p class="fade-up delay-3 text-base sm:text-lg text-[#666666] dark:text-[#A1A1AA] max-w-2xl leading-relaxed mb-8">
-        8+ years in enterprise CRM, subscription billing, Oracle SQL/PL-SQL, and AI-assisted workflow automation.
+      <p class="mt-3 text-lg sm:text-2xl font-semibold tracking-tight text-[#0369A1] dark:text-[#38BDF8] motion-safe:animate-fade-up" style="animation-delay: 120ms;">
+        Senior Technical Support Engineer, Technical BA &amp; ServiceNow Specialist
       </p>
 
-      <div class="fade-up delay-4 flex flex-wrap items-center gap-3">
-        <a
-          href="#work"
-          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#111111] text-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#09090B] text-sm font-medium hover:bg-[#38BDF8] hover:text-[#09090B] dark:hover:bg-[#38BDF8] dark:hover:text-[#09090B] transition-colors duration-150"
-        >
+      <p class="mt-4 max-w-3xl text-base sm:text-lg text-[#52525B] dark:text-[#A1A1AA] motion-safe:animate-fade-up" style="animation-delay: 180ms;">
+        8+ years supporting enterprise CRM &amp; subscription billing platforms, Oracle SQL/PL-SQL production triage, end-to-end UAT, and AI-assisted workflow automation.
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center gap-3 motion-safe:animate-fade-up" style="animation-delay: 240ms;">
+        <a href="#work" class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg bg-[#38BDF8] text-[#09090B] font-semibold text-sm sm:text-base hover:bg-[#7DD3FC] motion-safe:transition motion-safe:duration-150 motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAFA] dark:focus-visible:ring-offset-[#09090B]">
           View Work
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14"></path>
-            <path d="m12 5 7 7-7 7"></path>
-          </svg>
         </a>
 
         <button
           type="button"
-          data-copy-email="niteshkumar.madabathula@gmail.com"
-          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#E5E5E5] dark:border-[#27272A] bg-white dark:bg-[#121215] text-sm font-medium text-[#111111] dark:text-[#FAFAFA] hover:border-[#38BDF8] hover:text-[#38BDF8] transition-colors duration-150"
+          data-copy-email
+          class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] bg-transparent text-[#52525B] dark:text-[#A1A1AA] hover:text-[#111111] dark:hover:text-[#FAFAFA] hover:border-[#38BDF8] font-medium text-sm sm:text-base motion-safe:transition motion-safe:duration-150 motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAFA] dark:focus-visible:ring-offset-[#09090B]"
         >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
             <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
           </svg>
-          Copy Email
+          <span>Copy Email</span>
         </button>
       </div>
-    </section>
 
-    <!-- Bento Stats Bar -->
-    <section aria-label="Career metrics" class="fade-up delay-5 pb-14">
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="rounded-xl border border-[#E5E5E5] dark:border-[#27272A] bg-white dark:bg-[#121215] p-4">
-          <div class="font-mono text-xl sm:text-2xl font-semibold tracking-tight text-[#111111] dark:text-[#FAFAFA]">8+ Yrs</div>
-          <div class="text-xs text-[#666666] dark:text-[#A1A1AA] mt-1">Enterprise Exp</div>
+      <div aria-label="Recruiter quick facts" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 motion-safe:animate-fade-up" style="animation-delay: 300ms;">
+        <div class="rounded-xl border border-[#E4E4E7] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] p-4 motion-safe:transition motion-safe:duration-150 motion-safe:hover:-translate-y-0.5">
+          <p class="font-mono text-lg font-semibold text-[#111111] dark:text-[#FAFAFA]">8+ Yrs</p>
+          <p class="mt-0.5 text-sm text-[#52525B] dark:text-[#A1A1AA]">Enterprise Experience</p>
         </div>
-        <div class="rounded-xl border border-[#E5E5E5] dark:border-[#27272A] bg-white dark:bg-[#121215] p-4">
-          <div class="font-mono text-xl sm:text-2xl font-semibold tracking-tight text-[#111111] dark:text-[#FAFAFA]">20+</div>
-          <div class="text-xs text-[#666666] dark:text-[#A1A1AA] mt-1">Enterprise Clients</div>
+        <div class="rounded-xl border border-[#E4E4E7] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] p-4 motion-safe:transition motion-safe:duration-150 motion-safe:hover:-translate-y-0.5">
+          <p class="font-mono text-lg font-semibold text-[#111111] dark:text-[#FAFAFA]">20+</p>
+          <p class="mt-0.5 text-sm text-[#52525B] dark:text-[#A1A1AA]">Enterprise Clients</p>
         </div>
-        <div class="rounded-xl border border-[#E5E5E5] dark:border-[#27272A] bg-white dark:bg-[#121215] p-4">
-          <div class="font-mono text-xl sm:text-2xl font-semibold tracking-tight text-[#111111] dark:text-[#FAFAFA]">99.9%</div>
-          <div class="text-xs text-[#666666] dark:text-[#A1A1AA] mt-1">Uptime</div>
+        <div class="rounded-xl border border-[#E4E4E7] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] p-4 motion-safe:transition motion-safe:duration-150 motion-safe:hover:-translate-y-0.5">
+          <p class="font-mono text-lg font-semibold text-[#111111] dark:text-[#FAFAFA]">99.9%</p>
+          <p class="mt-0.5 text-sm text-[#52525B] dark:text-[#A1A1AA]">Uptime Compliance</p>
         </div>
-        <div class="rounded-xl border border-[#E5E5E5] dark:border-[#27272A] bg-white dark:bg-[#121215] p-4">
-          <div class="font-mono text-xl sm:text-2xl font-semibold tracking-tight text-[#111111] dark:text-[#FAFAFA]">30d</div>
-          <div class="text-xs text-[#666666] dark:text-[#A1A1AA] mt-1">Notice</div>
+        <div class="rounded-xl border border-[#E4E4E7] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] p-4 motion-safe:transition motion-safe:duration-150 motion-safe:hover:-translate-y-0.5">
+          <p class="font-mono text-lg font-semibold text-[#111111] dark:text-[#FAFAFA]">30 Days</p>
+          <p class="mt-0.5 text-sm text-[#52525B] dark:text-[#A1A1AA]">Notice Period</p>
         </div>
       </div>
     </section>
 
-    <!-- Skills Bento Grid (2x2) + Certifications -->
-    <section id="skills" class="py-12 border-t border-[#E5E5E5] dark:border-[#27272A]">
-      <div class="flex items-baseline justify-between mb-6">
-        <h2 class="font-mono text-xs uppercase tracking-widest text-[#666666] dark:text-[#A1A1AA]">
+    <section id="work" aria-labelledby="work-heading" class="mx-auto max-w-5xl px-4 sm:px-6 py-12 border-t border-[#E4E4E7] dark:border-[#27272A] scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div>
+          <h2 id="work-heading" class="text-2xl sm:text-3xl font-bold tracking-tight text-[#111111] dark:text-[#FAFAFA]">
+            Work &amp; Impact Showcase
+          </h2>
+          <p class="mt-1.5 text-base text-[#52525B] dark:text-[#A1A1AA]">
+            Filter outcomes by target role to inspect relevant enterprise and hands-on practice highlights.
+          </p>
+        </div>
+
+        <div id="role-tablist" role="tablist" aria-label="Filter work by role" class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            role="tab"
+            id="tab-all"
+            aria-selected="true"
+            aria-controls="work-panel"
+            data-filter="all"
+            class="role-tab inline-flex items-center justify-center min-h-[40px] px-3.5 py-2 rounded-lg border text-sm font-medium transition-colors duration-150 bg-[#38BDF8] text-[#09090B] border-[#38BDF8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAFA] dark:focus-visible:ring-offset-[#09090B]"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-support"
+            aria-selected="false"
+            aria-controls="work-panel"
+            data-filter="support"
+            tabindex="-1"
+            class="role-tab inline-flex items-center justify-center min-h-[40px] px-3.5 py-2 rounded-lg border text-sm font-medium transition-colors duration-150 border-[#E4E4E7] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] text-[#111111] dark:text-[#FAFAFA] hover:border-[#38BDF8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAFA] dark:focus-visible:ring-offset-[#09090B]"
+          >
+            Application Support
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-ba"
+            aria-selected="false"
+            aria-controls="work-panel"
+            data-filter="ba"
+            tabindex="-1"
+            class="role-tab inline-flex items-center justify-center min-h-[40px] px-3.5 py-2 rounded-lg border text-sm font-medium transition-colors duration-150 border-[#E4E4E7] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] text-[#111111] dark:text-[#FAFAFA] hover:border-[#38BDF8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAFA] dark:focus-visible:ring-offset-[#09090B]"
+          >
+            Business Analysis
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-servicenow"
+            aria-selected="false"
+            aria-controls="work-panel"
+            data-filter="servicenow"
+            tabindex="-1"
+            class="role-tab inline-flex items-center justify-center min-h-[40px] px-3.5 py-2 rounded-lg border text-sm font-medium transition-colors duration-150 border-[#E4E4E7] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] text-[#111111] dark:text-[#FAFAFA] hover:border-[#38BDF8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAFA] dark:focus-visible:ring-offset-[#09090B]"
+          >
+            ServiceNow
+          </button>
+        </div>
+      </div>
+
+      <div id="work-panel" role="tabpanel" aria-labelledby="tab-all" class="mt-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article data-role="support ba" class="work-card flex flex-col justify-between rounded-2xl border border-[#E4E4E7] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] p-6 motion-safe:transition motion-safe:duration-150 motion-safe:hover:-translate-y-0.5 hover:border-[#38BDF8]/60">
+          <div>
+            <h3 class="text-lg font-semibold tracking-tight text-[#111111] dark:text-[#FAFAFA]">
+              Enterprise CRM &amp; Billing Support — Magnaquest (Sure!)
+            </h3>
+            <p class="mt-3 text-base text-[#52525B] dark:text-[#A1A1AA]">
+              Led production database investigations, query optimization, requirement elicitation (FSDs/user stories), and end-to-end UAT across 20+ enterprise clients with 99.9% uptime and zero post-release rollbacks.
+            </p>
+          </div>
+          <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies and skills">
+            <li class="px-2.5 py-1 rounded-md border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">Oracle SQL</li>
+            <li class="px-2.5 py-1 rounded-md border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">PL/SQL</li>
+            <li class="px-2.5 py-1 rounded-md border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">L2/L3 Triage</li>
+            <li class="px-2.5 py-1 rounded-md border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">REST APIs</li>
+            <li class="px-2.5 py-1 rounded-md border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">Splunk</li>
+            <li class="px-2.5 py-1 rounded-md border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">UAT</li>
+          </ul>
+        </article>
+
+        <article data-role="servicenow ba" class="work-card flex flex-col justify-between rounded-2xl border border-[#E4E4E7] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] p-6 motion-safe:transition motion-safe:duration-150 motion-safe:hover:-translate-y-0.5 hover:border-[#38BDF8]/60">
+          <div>
+            <h3 class="text-lg font-semibold tracking-tight text-[#111111] dark:text-[#FAFAFA]">
+              ServiceNow ITSM &amp; PDI Practice (Active)
+            </h3>
+            <p class="mt-3 text-base text-[#52525B] dark:text-[#A1A1AA]">
+              Actively building ServiceNow ITSM workflows and PDI lab configurations alongside existing enterprise support and BA roles.
+            </p>
+          </div>
+          <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies and skills">
+            <li class="px-2.5 py-1 rounded-md border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">ServiceNow ITSM</li>
+            <li class="px-2.5 py-1 rounded-md border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">Incident/Problem/Change</li>
+            <li class="px-2.5 py-1 rounded-md border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">PDI Hands-On</li>
+            <li class="px-2.5 py-1 rounded-md border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">Business Analysis</li>
+          </ul>
+        </article>
+
+        <article data-role="support ba servicenow" class="work-card flex flex-col justify-between rounded-2xl border border-[#E4E4E7] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] p-6 motion-safe:transition motion-safe:duration-150 motion-safe:hover:-translate-y-0.5 hover:border-[#38BDF8]/60">
+          <div>
+            <h3 class="text-lg font-semibold tracking-tight text-[#111111] dark:text-[#FAFAFA]">
+              Personal AI Workflow Automation App
+            </h3>
+            <p class="mt-3 text-base text-[#52525B] dark:text-[#A1A1AA]">
+              Designed and built a custom AI-powered productivity and workflow automation application for personal use using LLM APIs, scripting, and modern web UI. (Private project — architecture &amp; AI skills only.)
+            </p>
+          </div>
+          <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies and skills">
+            <li class="px-2.5 py-1 rounded-md border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">Gemini API</li>
+            <li class="px-2.5 py-1 rounded-md border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">Prompt Engineering</li>
+            <li class="px-2.5 py-1 rounded-md border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">Apps Script</li>
+            <li class="px-2.5 py-1 rounded-md border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">n8n</li>
+            <li class="px-2.5 py-1 rounded-md border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">REST APIs</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-heading" class="mx-auto max-w-5xl px-4 sm:px-6 py-12 border-t border-[#E4E4E7] dark:border-[#27272A] scroll-mt-20">
+      <div>
+        <h2 id="skills-heading" class="text-2xl sm:text-3xl font-bold tracking-tight text-[#111111] dark:text-[#FAFAFA]">
           Core Capabilities
         </h2>
-        <span class="font-mono text-xs text-[#666666] dark:text-[#A1A1AA]">2 &times; 2 Bento</span>
+        <p class="mt-1.5 text-base text-[#52525B] dark:text-[#A1A1AA]">
+          Production engineering depth paired with structured business analysis and ITSM execution.
+        </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <!-- Card 1: AI & Automation -->
-        <div class="hover-lift rounded-xl border border-[#E5E5E5] dark:border-[#27272A] bg-white dark:bg-[#121215] p-5 hover:border-[#38BDF8]/60">
-          <div class="flex items-center justify-between gap-2 mb-2.5">
-            <h3 class="text-base font-semibold tracking-tight">AI &amp; Automation</h3>
-            <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-[#E5E5E5] dark:border-[#27272A] text-[#38BDF8]">LLM / APIs</span>
+      <div class="mt-7 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl border border-[#E4E4E7] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] p-6 motion-safe:transition motion-safe:duration-150 motion-safe:hover:-translate-y-0.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-semibold tracking-tight text-[#111111] dark:text-[#FAFAFA]">Application Support</h3>
+            <span class="font-mono text-xs text-[#0369A1] dark:text-[#38BDF8]">01</span>
           </div>
-          <p class="text-sm text-[#666666] dark:text-[#A1A1AA] leading-relaxed">
-            LLM API integration (Gemini API), prompt engineering, AI-assisted workflow automation, Google Apps Script, n8n, REST API orchestration.
+          <p class="mt-2.5 text-base text-[#52525B] dark:text-[#A1A1AA]">
+            L2/L3 incident triage, RCA, Splunk log tracing, REST APIs, Postman, Unix shell scripting.
           </p>
         </div>
 
-        <!-- Card 2: ServiceNow -->
-        <div class="hover-lift rounded-xl border border-[#E5E5E5] dark:border-[#27272A] bg-white dark:bg-[#121215] p-5 hover:border-[#38BDF8]/60">
-          <div class="flex items-center justify-between gap-2 mb-2.5">
-            <h3 class="text-base font-semibold tracking-tight">ServiceNow</h3>
-            <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-[#E5E5E5] dark:border-[#27272A] text-[#38BDF8]">ITSM</span>
+        <div class="rounded-2xl border border-[#E4E4E7] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] p-6 motion-safe:transition motion-safe:duration-150 motion-safe:hover:-translate-y-0.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-semibold tracking-tight text-[#111111] dark:text-[#FAFAFA]">Business Analysis</h3>
+            <span class="font-mono text-xs text-[#0369A1] dark:text-[#38BDF8]">02</span>
           </div>
-          <p class="text-sm text-[#666666] dark:text-[#A1A1AA] leading-relaxed">
-            ITSM workflows (Incident, Problem, Change), PDI hands-on practice, ServiceNow Business Analysis.
+          <p class="mt-2.5 text-base text-[#52525B] dark:text-[#A1A1AA]">
+            Requirement elicitation, FSDs, user stories, stakeholder management, end-to-end UAT.
           </p>
         </div>
 
-        <!-- Card 3: Database & Backend -->
-        <div class="hover-lift rounded-xl border border-[#E5E5E5] dark:border-[#27272A] bg-white dark:bg-[#121215] p-5 hover:border-[#38BDF8]/60">
-          <div class="flex items-center justify-between gap-2 mb-2.5">
-            <h3 class="text-base font-semibold tracking-tight">Database &amp; Backend</h3>
-            <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-[#E5E5E5] dark:border-[#27272A] text-[#666666] dark:text-[#A1A1AA]">Oracle</span>
+        <div class="rounded-2xl border border-[#E4E4E7] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] p-6 motion-safe:transition motion-safe:duration-150 motion-safe:hover:-translate-y-0.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-semibold tracking-tight text-[#111111] dark:text-[#FAFAFA]">ServiceNow &amp; Database</h3>
+            <span class="font-mono text-xs text-[#0369A1] dark:text-[#38BDF8]">03</span>
           </div>
-          <p class="text-sm text-[#666666] dark:text-[#A1A1AA] leading-relaxed">
-            Oracle SQL, PL/SQL, stored procedures, query execution plan optimization, transactional data fixes.
+          <p class="mt-2.5 text-base text-[#52525B] dark:text-[#A1A1AA]">
+            ServiceNow ITSM (Incident, Problem, Change), PDI hands-on; Oracle SQL, PL/SQL, stored procedures, execution plan tuning.
           </p>
         </div>
 
-        <!-- Card 4: Production Support & BA -->
-        <div class="hover-lift rounded-xl border border-[#E5E5E5] dark:border-[#27272A] bg-white dark:bg-[#121215] p-5 hover:border-[#38BDF8]/60">
-          <div class="flex items-center justify-between gap-2 mb-2.5">
-            <h3 class="text-base font-semibold tracking-tight">Production Support &amp; BA</h3>
-            <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-[#E5E5E5] dark:border-[#27272A] text-[#666666] dark:text-[#A1A1AA]">L2/L3 &middot; UAT</span>
+        <div class="rounded-2xl border border-[#E4E4E7] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] p-6 motion-safe:transition motion-safe:duration-150 motion-safe:hover:-translate-y-0.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-semibold tracking-tight text-[#111111] dark:text-[#FAFAFA]">AI &amp; Automation</h3>
+            <span class="font-mono text-xs text-[#0369A1] dark:text-[#38BDF8]">04</span>
           </div>
-          <p class="text-sm text-[#666666] dark:text-[#A1A1AA] leading-relaxed">
-            L2/L3 triage, RCA, Splunk, Postman, Unix shell scripting, FSDs, user stories, end-to-end UAT.
+          <p class="mt-2.5 text-base text-[#52525B] dark:text-[#A1A1AA]">
+            LLM API integration (Gemini API), prompt engineering, Google Apps Script, n8n workflow orchestration.
           </p>
         </div>
       </div>
 
-      <!-- Certifications Row -->
-      <div class="mt-6 pt-5 border-t border-[#E5E5E5] dark:border-[#27272A] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <span class="font-mono text-xs uppercase tracking-widest text-[#666666] dark:text-[#A1A1AA]">
+      <div class="mt-6 pt-5 border-t border-[#E4E4E7] dark:border-[#27272A] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <span class="font-mono text-xs uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
           Certification
         </span>
         <a
           href="https://www.coursera.org/verify/AVGU66NJKJP8"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 text-sm font-medium text-[#111111] dark:text-[#FAFAFA] hover:text-[#38BDF8] dark:hover:text-[#38BDF8] transition-colors"
+          class="inline-flex items-center gap-2 min-h-[36px] text-base font-medium text-[#111111] dark:text-[#FAFAFA] hover:text-[#38BDF8] dark:hover:text-[#38BDF8] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAFA] dark:focus-visible:ring-offset-[#09090B] rounded-md px-1 -mx-1"
         >
-          <span>Google AI Essentials &mdash; Coursera (Verified)</span>
-          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17 17 7"></path>
+          <span>Google AI Essentials — Coursera (Verified)</span>
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M7 7h10v10"></path>
+            <path d="M7 17 17 7"></path>
           </svg>
         </a>
       </div>
     </section>
 
-    <!-- Work & Focus (3 crisp cards) -->
-    <section id="work" class="py-12 border-t border-[#E5E5E5] dark:border-[#27272A]">
-      <div class="flex items-baseline justify-between mb-6">
-        <h2 class="font-mono text-xs uppercase tracking-widest text-[#666666] dark:text-[#A1A1AA]">
-          Work &amp; Focus
+    <section id="contact" aria-labelledby="contact-heading" class="mx-auto max-w-5xl px-4 sm:px-6 py-12 border-t border-[#E4E4E7] dark:border-[#27272A] scroll-mt-20">
+      <div class="rounded-2xl border border-[#E4E4E7] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] p-6 sm:p-8">
+        <h2 id="contact-heading" class="text-2xl sm:text-3xl font-bold tracking-tight text-[#111111] dark:text-[#FAFAFA]">
+          Connect
         </h2>
-        <span class="font-mono text-xs text-[#666666] dark:text-[#A1A1AA]">3 Initiatives</span>
-      </div>
+        <p class="mt-2 max-w-2xl text-base text-[#52525B] dark:text-[#A1A1AA]">
+          Reach out directly on LinkedIn or copy my email for Application Support, Technical BA, and ServiceNow opportunities.
+        </p>
 
-      <div class="space-y-4">
-        <!-- Card 1 -->
-        <article class="group hover-lift rounded-xl border border-[#E5E5E5] dark:border-[#27272A] bg-white dark:bg-[#121215] p-5 sm:p-6 hover:border-[#38BDF8]/60">
-          <div class="flex items-start justify-between gap-4 mb-2.5">
-            <h3 class="text-base sm:text-lg font-semibold tracking-tight group-hover:text-[#38BDF8] transition-colors">
-              Enterprise CRM &amp; Billing Support &mdash; Magnaquest (Sure!)
-            </h3>
-            <svg class="w-4 h-4 shrink-0 mt-1 text-[#666666] dark:text-[#A1A1AA] group-hover:text-[#38BDF8] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7"></path>
-              <path d="M7 7h10v10"></path>
-            </svg>
-          </div>
-          <p class="text-sm text-[#666666] dark:text-[#A1A1AA] leading-relaxed mb-4">
-            L2/L3 support, Oracle SQL/PL-SQL investigations, requirement elicitation, and UAT across 20+ enterprise clients with 99.9% uptime and zero post-release rollbacks.
-          </p>
-          <div class="flex flex-wrap gap-2 font-mono text-[11px] text-[#666666] dark:text-[#A1A1AA]">
-            <span class="px-2.5 py-1 rounded-md border border-[#E5E5E5] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B]">Oracle SQL / PL-SQL</span>
-            <span class="px-2.5 py-1 rounded-md border border-[#E5E5E5] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B]">L2/L3 Triage</span>
-            <span class="px-2.5 py-1 rounded-md border border-[#E5E5E5] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B]">UAT &amp; FSD</span>
-            <span class="px-2.5 py-1 rounded-md border border-[#E5E5E5] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B]">99.9% Uptime</span>
-          </div>
-        </article>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href="https://www.linkedin.com/in/nitesh-kumar-madabathula"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg bg-[#38BDF8] text-[#09090B] font-semibold text-sm sm:text-base hover:bg-[#7DD3FC] motion-safe:transition motion-safe:duration-150 motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF] dark:focus-visible:ring-offset-[#121215]"
+          >
+            Connect on LinkedIn
+          </a>
 
-        <!-- Card 2 -->
-        <article class="group hover-lift rounded-xl border border-[#E5E5E5] dark:border-[#27272A] bg-white dark:bg-[#121215] p-5 sm:p-6 hover:border-[#38BDF8]/60">
-          <div class="flex items-start justify-between gap-4 mb-2.5">
-            <h3 class="text-base sm:text-lg font-semibold tracking-tight group-hover:text-[#38BDF8] transition-colors">
-              ServiceNow ITSM &amp; PDI Practice (Active)
-            </h3>
-            <svg class="w-4 h-4 shrink-0 mt-1 text-[#666666] dark:text-[#A1A1AA] group-hover:text-[#38BDF8] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7"></path>
-              <path d="M7 7h10v10"></path>
+          <button
+            type="button"
+            data-copy-email
+            class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] text-[#111111] dark:text-[#FAFAFA] hover:border-[#38BDF8] font-mono text-xs sm:text-sm motion-safe:transition motion-safe:duration-150 motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF] dark:focus-visible:ring-offset-[#121215]"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
             </svg>
-          </div>
-          <p class="text-sm text-[#666666] dark:text-[#A1A1AA] leading-relaxed mb-4">
-            Ongoing hands-on ServiceNow workflow practice and Business Analysis integration alongside existing enterprise roles.
-          </p>
-          <div class="flex flex-wrap gap-2 font-mono text-[11px] text-[#666666] dark:text-[#A1A1AA]">
-            <span class="px-2.5 py-1 rounded-md border border-[#E5E5E5] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B]">Incident / Problem / Change</span>
-            <span class="px-2.5 py-1 rounded-md border border-[#E5E5E5] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B]">PDI Hands-On</span>
-            <span class="px-2.5 py-1 rounded-md border border-[#E5E5E5] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B]">ServiceNow BA</span>
-          </div>
-        </article>
+            <span>niteshkumar.madabathula@gmail.com</span>
+          </button>
+        </div>
 
-        <!-- Card 3 -->
-        <article class="group hover-lift rounded-xl border border-[#E5E5E5] dark:border-[#27272A] bg-white dark:bg-[#121215] p-5 sm:p-6 hover:border-[#38BDF8]/60">
-          <div class="flex items-start justify-between gap-4 mb-2.5">
-            <h3 class="text-base sm:text-lg font-semibold tracking-tight group-hover:text-[#38BDF8] transition-colors">
-              Personal AI Automation App
-            </h3>
-            <svg class="w-4 h-4 shrink-0 mt-1 text-[#666666] dark:text-[#A1A1AA] group-hover:text-[#38BDF8] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7"></path>
+        <div class="mt-6 pt-5 border-t border-[#E4E4E7] dark:border-[#27272A] flex flex-wrap items-center gap-5 text-sm sm:text-base">
+          <a
+            href="https://niteshkumarmadabathula-ops.github.io/nitesh-portfolio/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 min-h-[36px] font-medium text-[#0369A1] dark:text-[#38BDF8] hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF] dark:focus-visible:ring-offset-[#121215] rounded px-1 -mx-1"
+          >
+            <span>GitHub Pages</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M7 7h10v10"></path>
+              <path d="M7 17 17 7"></path>
             </svg>
-          </div>
-          <p class="text-sm text-[#666666] dark:text-[#A1A1AA] leading-relaxed mb-4">
-            Custom AI-powered productivity and workflow automation application built for personal use using LLM APIs, scripting, and modern web UI. (Private project &mdash; no personal metrics or data exposed.)
-          </p>
-          <div class="flex flex-wrap gap-2 font-mono text-[11px] text-[#666666] dark:text-[#A1A1AA]">
-            <span class="px-2.5 py-1 rounded-md border border-[#E5E5E5] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B]">LLM APIs</span>
-            <span class="px-2.5 py-1 rounded-md border border-[#E5E5E5] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B]">Workflow Scripting</span>
-            <span class="px-2.5 py-1 rounded-md border border-[#E5E5E5] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B]">Private Project</span>
-          </div>
-        </article>
+          </a>
+        </div>
       </div>
     </section>
-
   </main>
 
-  <!-- Footer -->
-  <footer id="contact" class="border-t border-[#E5E5E5] dark:border-[#27272A] mt-6">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#666666] dark:text-[#A1A1AA]">
-      <div class="flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          data-copy-email="niteshkumar.madabathula@gmail.com"
-          class="font-mono text-xs text-[#111111] dark:text-[#FAFAFA] hover:text-[#38BDF8] dark:hover:text-[#38BDF8] transition-colors inline-flex items-center gap-1.5"
-          title="Click to copy email"
-        >
-          <span>niteshkumar.madabathula@gmail.com</span>
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-          </svg>
-        </button>
-      </div>
-
-      <div class="flex items-center gap-5 font-mono text-xs">
-        <a
-          href="https://www.linkedin.com/in/niteshkumarmadabathula/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hover:text-[#38BDF8] transition-colors"
-        >
-          LinkedIn
-        </a>
-        <a
-          href="https://github.com/niteshkumarmadabathula"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hover:text-[#38BDF8] transition-colors"
-        >
-          GitHub
-        </a>
-      </div>
+  <footer class="border-t border-[#E4E4E7] dark:border-[#27272A]">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-sm text-[#52525B] dark:text-[#A1A1AA]">
+      <p>&copy; <span id="year">2026</span> Nitesh Kumar Madabathula</p>
+      <p class="font-mono text-xs">Application Support · Technical BA · ServiceNow</p>
     </div>
   </footer>
 
-  <!-- Copied Toast -->
   <div
     id="copy-toast"
     role="status"
     aria-live="polite"
-    class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-2 opacity-0 transition-all duration-150 rounded-lg border border-[#E5E5E5] dark:border-[#27272A] bg-white dark:bg-[#121215] px-3.5 py-2 font-mono text-xs text-[#111111] dark:text-[#FAFAFA] shadow-lg flex items-center gap-2"
-  >
-    <span class="h-2 w-2 rounded-full bg-[#38BDF8]"></span>
-    <span>Copied!</span>
-  </div>
+    class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-3 opacity-0 rounded-lg border border-[#38BDF8] bg-[#FFFFFF] dark:bg-[#121215] px-4 py-2.5 text-sm font-medium text-[#111111] dark:text-[#FAFAFA] shadow-lg transition-all duration-150"
+  ></div>
 
   <script>
     (function () {
-      const root = document.documentElement;
-      const toggleBtn = document.getElementById('theme-toggle');
-      const themeLabel = document.getElementById('theme-label');
+      var EMAIL = 'niteshkumar.madabathula@gmail.com';
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.role-tab'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.work-card'));
+      var workPanel = document.getElementById('work-panel');
+      var copyButtons = Array.prototype.slice.call(document.querySelectorAll('[data-copy-email]'));
+      var copyToast = document.getElementById('copy-toast');
+      var toastTimer = null;
 
-      function syncLabel() {
-        const isDark = root.classList.contains('dark');
-        themeLabel.textContent = isDark ? 'Light' : 'Dark';
+      function syncThemeButton() {
+        var isDark = htmlEl.classList.contains('dark');
+        themeBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+        themeBtn.setAttribute('aria-pressed', isDark ? 'false' : 'true');
       }
 
-      syncLabel();
+      syncThemeButton();
 
-      toggleBtn.addEventListener('click', function () {
-        const isDark = root.classList.toggle('dark');
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-        syncLabel();
+      themeBtn.addEventListener('click', function () {
+        var isDark = htmlEl.classList.toggle('dark');
+        try {
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+        syncThemeButton();
       });
 
-      const toast = document.getElementById('copy-toast');
-      let toastTimer = null;
+      function setActiveTab(selectedTab) {
+        var filter = selectedTab.getAttribute('data-filter');
 
-      function showToast() {
-        toast.classList.remove('opacity-0', 'translate-y-2');
-        toast.classList.add('opacity-100', 'translate-y-0');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toast.classList.remove('opacity-100', 'translate-y-0');
-          toast.classList.add('opacity-0', 'translate-y-2');
-        }, 2000);
-      }
+        tabs.forEach(function (tab) {
+          var isSelected = tab === selectedTab;
+          tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          tab.setAttribute('tabindex', isSelected ? '0' : '-1');
 
-      document.querySelectorAll('[data-copy-email]').forEach(function (el) {
-        el.addEventListener('click', function () {
-          const email = el.getAttribute('data-copy-email');
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(email).then(showToast).catch(function () {
-              fallbackCopy(email);
+          if (isSelected) {
+            tab.classList.add('bg-[#38BDF8]', 'text-[#09090B]', 'border-[#38BDF8]');
+            tab.classList.remove(
+              'bg-[#FFFFFF]',
+              'dark:bg-[#121215]',
+              'text-[#111111]',
+              'dark:text-[#FAFAFA]',
+              'border-[#E4E4E7]',
+              'dark:border-[#27272A]',
+              'hover:border-[#38BDF8]'
+            );
+          } else {
+            tab.classList.remove('bg-[#38BDF8]', 'text-[#09090B]', 'border-[#38BDF8]');
+            tab.classList.add(
+              'bg-[#FFFFFF]',
+              'dark:bg-[#121215]',
+              'text-[#111111]',
+              'dark:text-[#FAFAFA]',
+              'border-[#E4E4E7]',
+              'dark:border-[#27272A]',
+              'hover:border-[#38BDF8]'
+            );
+          }
+        });
+
+        workPanel.setAttribute('aria-labelledby', selectedTab.id);
+
+        cards.forEach(function (card) {
+          var roles = (card.getAttribute('data-role') || '').split(/\s+/);
+          var match = filter === 'all' || roles.indexOf(filter) !== -1;
+
+          if (match) {
+            card.classList.remove('hidden');
+            card.style.opacity = '0';
+            requestAnimationFrame(function () {
+              card.style.opacity = '1';
             });
           } else {
-            fallbackCopy(email);
+            card.classList.add('hidden');
+          }
+        });
+      }
+
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+          setActiveTab(tab);
+        });
+
+        tab.addEventListener('keydown', function (e) {
+          var nextIndex = null;
+          if (e.key === 'ArrowRight') {
+            nextIndex = (index + 1) % tabs.length;
+          } else if (e.key === 'ArrowLeft') {
+            nextIndex = (index - 1 + tabs.length) % tabs.length;
+          } else if (e.key === 'Home') {
+            nextIndex = 0;
+          } else if (e.key === 'End') {
+            nextIndex = tabs.length - 1;
+          }
+
+          if (nextIndex !== null) {
+            e.preventDefault();
+            tabs[nextIndex].focus();
+            setActiveTab(tabs[nextIndex]);
           }
         });
       });
 
+      function showToast(message) {
+        copyToast.textContent = message;
+        copyToast.classList.remove('opacity-0', 'translate-y-3');
+        copyToast.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimer) {
+          clearTimeout(toastTimer);
+        }
+        toastTimer = setTimeout(function () {
+          copyToast.classList.remove('opacity-100', 'translate-y-0');
+          copyToast.classList.add('opacity-0', 'translate-y-3');
+        }, 2400);
+      }
+
       function fallbackCopy(text) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'absolute';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
+        var textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
         try {
           document.execCommand('copy');
-          showToast();
-        } finally {
-          document.body.removeChild(ta);
+          showToast('Copied!');
+        } catch (err) {
+          showToast(EMAIL);
         }
+        document.body.removeChild(textarea);
+      }
+
+      copyButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(EMAIL).then(
+              function () {
+                showToast('Copied!');
+              },
+              function () {
+                fallbackCopy(EMAIL);
+              }
+            );
+          } else {
+            fallbackCopy(EMAIL);
+          }
+        });
+      });
+
+      var yearEl = document.getElementById('year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
       }
     })();
   </script>
 </body>
 </html>
+'''
+
+with open('index-v2.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print("Saved index-v2.html successfully.")
